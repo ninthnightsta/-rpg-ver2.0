@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>异界</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar__left">
+        <h1 class="game-title">异界</h1>
+        <p class="game-subtitle">回合制原型版</p>
+      </div>
+
+      <div class="topbar__right">
+        <button class="top-button" id="saveBtn">手动保存</button>
+        <button class="top-button top-button--danger" id="resetBtn">重置存档</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <button class="nav-button active" data-view="homeView">Home</button>
+        <button class="nav-button" data-view="battleView">战斗</button>
+        <button class="nav-button" data-view="enhanceView">强化</button>
+        <button class="nav-button" data-view="storyView">剧情</button>
+      </aside>
+
+      <section class="content">
+        <section id="homeView" class="view active">
+          <div class="panel">
+            <h2>欢迎</h2>
+            <p>当前版本已经支持基础页面、立绘、数据读取、本地存档，以及战斗入口与基础战斗流程。</p>
+
+            <div class="home-grid">
+              <button class="feature-card" data-jump="battleView">
+                <span class="feature-card__title">战斗</span>
+                <span class="feature-card__desc">穿越世界，进入车轮战并尝试捕获角色</span>
+              </button>
+
+              <button class="feature-card" data-jump="enhanceView">
+                <span class="feature-card__title">强化</span>
+                <span class="feature-card__desc">查看已拥有角色和装备仓库</span>
+              </button>
+
+              <button class="feature-card" data-jump="storyView">
+                <span class="feature-card__title">剧情</span>
+                <span class="feature-card__desc">查看角色任务与三段剧情</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>当前进度</h3>
+            <div id="homeSummary" class="summary-grid"></div>
+          </div>
+        </section>
+
+        <section id="battleView" class="view">
+          <div class="panel">
+            <h2>战斗</h2>
+            <p>第一次随机穿越会优先去没去过的世界。已去过的世界会加入可选列表。</p>
+
+            <div class="battle-toolbar">
+              <button id="randomTravelBtn" class="inline-button">随机穿越</button>
+              <button id="endBattleBtn" class="inline-button inline-button--secondary">逃跑</button>
+            </div>
+
+            <div class="battle-subtabs" id="battleSubtabs">
+              <button class="battle-subtab active" data-battle-tab="prepare">编队</button>
+              <button class="battle-subtab" data-battle-tab="enemy">敌情</button>
+              <button class="battle-subtab" data-battle-tab="combat">战斗</button>
+            </div>
+          </div>
+
+          <div id="battleQuickSummaryBar" class="battle-summary-strip">
+            <div class="battle-summary-strip__info">
+              未开战｜先去编队或敌情页确认信息
+            </div>
+
+            <div class="battle-summary-strip__tabs">
+              <button class="battle-summary-tab active" data-battle-tab="prepare">编队</button>
+              <button class="battle-summary-tab" data-battle-tab="enemy">敌情</button>
+              <button class="battle-summary-tab" data-battle-tab="combat">战斗</button>
+            </div>
+          </div>
+
+          <div id="battleTabPrepare" class="battle-tab-panel active">
+            <div class="panel">
+              <h3>已解锁世界</h3>
+              <div id="worldSelectButtons" class="battle-world-buttons"></div>
+            </div>
+
+            <div class="battle-prepare-grid">
+              <div class="panel">
+                <h3>出战队伍与角色列表</h3>
+
+                <div class="battle-prepare-controls">
+                  <input
+                    id="battlePrepareSearchInput"
+                    class="battle-prepare-search"
+                    type="text"
+                    placeholder="搜索角色名或世界名"
+                  />
+
+                  <div class="battle-prepare-filters" id="battlePrepareFilters">
+                    <button class="battle-prepare-filter active" data-battle-prepare-filter="all">全部</button>
+                    <button class="battle-prepare-filter" data-battle-prepare-filter="party">已进队伍</button>
+                    <button class="battle-prepare-filter" data-battle-prepare-filter="reserve">未进队伍</button>
+                  </div>
+                </div>
+
+                <div id="battleOwnedCharacters" class="battle-prepare-list"></div>
+              </div>
+
+              <div class="panel">
+                <h3>角色详情</h3>
+                <div id="battlePrepareDetail" class="battle-prepare-detail"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="battleTabEnemy" class="battle-tab-panel">
+            <div class="battle-enemy-grid">
+              <div class="panel">
+                <h3>世界与遭遇信息</h3>
+                <div id="battleEnemySummary" class="battle-enemy-summary"></div>
+              </div>
+
+              <div class="panel">
+                <h3>敌人预览</h3>
+                <div id="battleEnemyPreview" class="battle-enemy-preview"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>敌方队列</h3>
+              <div id="enemyQueueList" class="battle-enemy-queue"></div>
+            </div>
+          </div>
+
+          <div id="battleTabCombat" class="battle-tab-panel">
+            <div class="battle-combat-layout">
+              <div class="battle-combat-main">
+                <div class="panel">
+                  <h3>战场</h3>
+                  <div id="battleStage" class="battle-stage"></div>
+                </div>
+
+                <div class="panel">
+                  <h3>即时战报</h3>
+                  <div id="battleQuickLog" class="battle-quick-log">
+                    <div class="battle-quick-log__empty">即时战报会显示最近 6 条战斗信息。</div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <h3>战斗日志</h3>
+                  <div id="battleLog" class="battle-log"></div>
+                </div>
+              </div>
+
+              <div class="battle-combat-side">
+                <div class="panel battle-combat-action-panel">
+                  <h3>行动</h3>
+                  <div class="battle-actions">
+                    <button id="attackBtn" class="inline-button">普通攻击</button>
+                    <button id="captureBtn" class="inline-button">捕获</button>
+                  </div>
+                  <div id="battleSkillInfo" class="skill-help-box">
+                    进入战斗后，这里会显示当前角色的技能说明。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="enhanceView" class="view">
+          <div class="panel">
+            <h2>强化</h2>
+            <p>当前版本先展示角色仓库与装备仓库，升级与穿戴逻辑后续接入。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>角色仓库</h3>
+              <div id="enhanceCharacterList" class="card-list"></div>
+            </div>
+
+            <div class="panel">
+              <h3>装备仓库</h3>
+              <div id="enhanceEquipmentList" class="card-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="storyView" class="view">
+          <div class="panel">
+            <h2>剧情</h2>
+            <p>这里显示角色任务和三段剧情。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>已拥有角色</h3>
+              <div id="storyCharacterList" class="card-list"></div>
+            </div>
+
+            <div class="panel">
+              <h3>角色详情</h3>
+              <div id="storyDetail" class="story-detail empty-state">
+                请选择左侧角色查看剧情。
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

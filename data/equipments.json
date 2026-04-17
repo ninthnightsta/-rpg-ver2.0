@@ -1,0 +1,121 @@
+[
+  {
+    "id": "old_iron_badge",
+    "name": "旧铁徽章",
+    "description": "最基础的装备",
+    "effects": ["攻击 +4", "防御 +2"],
+    "specialEffects": []
+  },
+  {
+    "id": "apprentice_ring",
+    "name": "学徒法环",
+    "description": "给初始法系角色使用。",
+    "effects": ["MP +12", "攻击 +3"],
+    "specialEffects": []
+  },
+  {
+    "id": "guard_amulet",
+    "name": "守卫护符",
+    "description": "偏防御和血量的稳健装备，也更容易压制守卫型目标。",
+    "effects": ["防御 +5", "HP +40"],
+    "specialEffects": [
+      {
+        "type": "capture_bonus",
+        "tag": "guard",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "hunter_cloak",
+    "name": "猎人短披",
+    "description": "适合高速角色，对追猎型目标更容易完成捕获。",
+    "effects": ["速度 +4", "暴击率 +2%"],
+    "specialEffects": [
+      {
+        "type": "capture_bonus",
+        "tag": "hunter",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "shadow_mark",
+    "name": "暗影刻印",
+    "description": "偏先手压制，也是针对影系目标的专用捕获装备。",
+    "effects": ["速度 +5", "攻击 +3"],
+    "specialEffects": [
+      {
+        "type": "capture_permission",
+        "tag": "shadow"
+      },
+      {
+        "type": "capture_bonus",
+        "tag": "shadow",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "spirit_pendant",
+    "name": "灵契吊坠",
+    "description": "适合召唤流，也能辅助灵体系目标的捕获。",
+    "effects": ["MP +15", "召唤物伤害 +10%"],
+    "specialEffects": [
+      {
+        "type": "capture_permission",
+        "tag": "spirit"
+      },
+      {
+        "type": "capture_bonus",
+        "tag": "spirit",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "battle_banner",
+    "name": "破损战旗",
+    "description": "纯粹增强正面输出。",
+    "effects": ["攻击 +6", "HP +20"],
+    "specialEffects": []
+  },
+  {
+    "id": "frost_crystal",
+    "name": "寒霜结晶",
+    "description": "偏控制技能的辅助装备，特殊控制型功能装备。",
+    "effects": ["攻击 +4", "冻结成功率 +6%"],
+    "specialEffects": []
+  },
+    {
+      "id": "witch_tea_party",
+      "name": "魔女的茶话会",
+      "description": "能够接近魔女气息的稀有饰物，是捕获魔女系目标的必要装备。",
+      "effects": ["MP +18", "防御 +4"],
+      "specialEffects": [
+        {
+          "type": "capture_permission",
+          "tag": "witch"
+        },
+        {
+          "type": "capture_bonus",
+          "tag": "witch",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "spirit_crystal",
+      "name": "精灵结晶",
+      "description": "蕴含温和精灵魔力的结晶，适合冰法与精灵使使用。",
+      "effects": ["MP +16", "速度 +3", "攻击 +2"],
+      "specialEffects": []
+    },
+    {
+      "id": "oni_battle_cloth",
+      "name": "鬼角战缎",
+      "description": "带有鬼族战斗风格的披缎，强调近战压制与爆发。",
+      "effects": ["攻击 +6", "暴击率 +2%", "HP +25"],
+      "specialEffects": []
+    }
+]

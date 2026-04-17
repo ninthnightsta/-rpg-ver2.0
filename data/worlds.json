@@ -1,0 +1,93 @@
+[
+  {
+    "id": "world_sword_castle",
+    "name": "剑与城塞",
+    "theme": "传统幻想｜新手世界",
+    "description": "最适合初期开荒的世界，敌人风格直白，偏向正面交战。",
+    "enemyLevelRange": [1, 5],
+    "enemyPool": [
+      { "id": "common_warrior", "weight": 50 },
+      { "id": "common_knight", "weight": 30 },
+      { "id": "common_ranger", "weight": 20 }
+    ],
+    "dropPool": [
+      { "id": "old_iron_badge", "weight": 45 },
+      { "id": "guard_amulet", "weight": 35 },
+      { "id": "battle_banner", "weight": 20 }
+    ]
+  },
+  {
+    "id": "world_magic_academy",
+    "name": "魔导学院",
+    "theme": "法术世界｜技能压力",
+    "description": "以法术和控制为主的世界，更适合测试 MP 与技能机制。",
+    "enemyLevelRange": [1, 5],
+    "enemyPool": [
+      { "id": "common_mage", "weight": 45 },
+      { "id": "common_summoner", "weight": 30 },
+      { "id": "common_ranger", "weight": 25 }
+    ],
+    "dropPool": [
+      { "id": "apprentice_ring", "weight": 40 },
+      { "id": "spirit_pendant", "weight": 35 },
+      { "id": "frost_crystal", "weight": 25 }
+    ]
+  },
+  {
+    "id": "world_shadow_city",
+    "name": "影猎都市",
+    "theme": "高速追猎｜先手压制",
+    "description": "速度更快，敌人更擅长抢先行动和打残血。",
+    "enemyLevelRange": [6, 8],
+    "enemyPool": [
+      { "id": "common_assassin", "weight": 45 },
+      { "id": "common_ranger", "weight": 35 },
+      { "id": "common_warrior", "weight": 20 }
+    ],
+    "dropPool": [
+      { "id": "hunter_cloak", "weight": 45 },
+      { "id": "shadow_mark", "weight": 35 },
+      { "id": "battle_banner", "weight": 20 }
+    ]
+  },
+  {
+    "id": "world_beast_wasteland",
+    "name": "兽灵荒原",
+    "theme": "召唤与续航｜持久战",
+    "description": "偏向召唤与长期作战的世界，敌人战斗节奏更拖一些。",
+    "enemyLevelRange": [9, 12],
+    "enemyPool": [
+      { "id": "common_summoner", "weight": 45 },
+      { "id": "common_knight", "weight": 30 },
+      { "id": "common_mage", "weight": 25 }
+    ],
+    "dropPool": [
+      { "id": "spirit_pendant", "weight": 40 },
+      { "id": "guard_amulet", "weight": 30 },
+      { "id": "frost_crystal", "weight": 30 }
+    ]
+  },
+  {
+    "id": "world_re_zero",
+    "name": "Re：从零开始的异世界生活",
+    "theme": "轮回试炼｜精灵、骑士与魔女",
+    "description": "拥有冰法、鬼族战士、最强骑士与魔女系存在的危险世界。战斗风格从均衡对决到特殊压制并存，也隐藏着极低概率掉落的魔女系稀有装备。",
+    "travelWeight": 18,
+    "enemyLevelRange": [12, 20],
+    "enemyPool": [
+      { "id": "common_warrior", "weight": 22 },
+      { "id": "common_mage", "weight": 22 },
+      { "id": "ground_dragon", "weight": 35 },
+      { "id": "emilia", "weight": 5 },
+      { "id": "rem", "weight": 5 },
+      { "id": "julius", "weight": 5 },
+      { "id": "reinhard", "weight": 2 },
+      { "id": "daphne", "weight": 2 },
+      { "id": "minerva", "weight": 2 }
+    ],
+    "dropPool": [
+      { "id": "spirit_crystal", "weight": 45 },
+      { "id": "oni_battle_cloth", "weight": 35 }
+    ]
+  }
+]

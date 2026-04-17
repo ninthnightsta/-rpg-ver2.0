@@ -1,0 +1,996 @@
+[
+  {
+    "id": "common_warrior",
+    "name": "普通战士",
+    "worldName": "剑与城塞",
+    "portrait": "./assets/portraits/common_warrior.png",
+    "base": {
+      "attack": 16,
+      "defense": 11,
+      "endurance": 14,
+      "speed": 10,
+      "crit": 5,
+      "mp": 18
+    },
+    "growth": {
+      "attack": 2.2,
+      "defense": 1.4,
+      "endurance": 1.8,
+      "speed": 0.8,
+      "crit": 0.03,
+      "mp": 2
+    },
+    "basicAttack": {
+      "name": "铁剑打击",
+      "multiplier": 1.0,
+      "mpGain": 5,
+      "description": "普通的近战攻击。"
+    },
+    "skills": [
+      {
+        "id": "heavy_slash",
+        "name": "重斩",
+        "type": "damage",
+        "mpCost": 10,
+        "multiplier": 1.65,
+        "description": "造成较高单体伤害。"
+      },
+      {
+        "id": "battle_cry",
+        "name": "战吼",
+        "type": "self_buff",
+        "mpCost": 14,
+        "stat": "attack",
+        "multiplier": 1.5,
+        "duration": 3,
+        "description": "提升自身攻击 3 回合。"
+      },
+	    {
+	      "id": "warrior_mercy_slash",
+	      "name": "留手斩",
+	      "type": "capture_damage",
+	      "mpCost": 9,
+	      "multiplier": 1.2,
+	      "description": "造成伤害，但不会击杀目标；会将目标压制到可捕获血线。"
+	    }
+    ],
+    "passive": {
+      "id": "warrior_toughness",
+      "name": "坚韧",
+      "type": "low_hp_damage_reduction",
+      "threshold": 0.35,
+      "reduction": 0.12,
+      "description": "生命值低于 35% 时，受到伤害降低 12%。"
+    },
+    "task": {
+      "type": "battle_count",
+      "target": 5,
+      "description": "使用普通战士战斗 5 次。"
+    },
+    "captureTags": ["warrior"],
+    "story": {
+      "firstMeet": "他只是一个刚刚上路的普通战士，装备普通，经历普通，连说话也没有太多特别的地方。但正因为普通，他才更像许多故事真正开始时的样子。",
+      "taskComplete": "一次又一次战斗后，他开始明白，自己并不是为了被谁记住而挥剑，而是为了在需要自己站出来的时候，能够真的站得住。",
+      "maxLevel": "曾经那个普通战士已经不再普通。一路走来的伤痕、失败和坚持，让他终于成为足以独当一面的老兵。"
+    }
+  },
+  {
+    "id": "common_mage",
+    "name": "普通魔法师",
+    "worldName": "魔导学院",
+    "portrait": "./assets/portraits/common_mage.png",
+    "base": {
+      "attack": 18,
+      "defense": 8,
+      "endurance": 9,
+      "speed": 11,
+      "crit": 4,
+      "mp": 34
+    },
+    "growth": {
+      "attack": 2.4,
+      "defense": 0.9,
+      "endurance": 1.1,
+      "speed": 1.0,
+      "crit": 0.02,
+      "mp": 3
+    },
+    "basicAttack": {
+      "name": "法杖敲击",
+      "multiplier": 0.95,
+      "mpGain": 8,
+      "description": "基础法杖攻击，回蓝更多。"
+    },
+    "skills": [
+      {
+        "id": "fireball",
+        "name": "火球术",
+        "type": "damage",
+        "mpCost": 12,
+        "multiplier": 1.75,
+        "description": "造成单体法术伤害。"
+      },
+      {
+        "id": "frost_bind",
+        "name": "冰霜束缚",
+        "type": "damage_status",
+        "mpCost": 16,
+        "multiplier": 1.35,
+        "status": "freeze",
+        "chance": 0.35,
+        "duration": 3,
+        "description": "造成伤害，并有概率冻结目标。"
+      },
+	    {
+	      "id": "mage_capture_bolt",
+	      "name": "收束魔弹",
+	      "type": "capture_damage",
+	      "mpCost": 10,
+	      "multiplier": 1.1,
+	      "description": "将魔力收束到不会致命的程度，对目标造成伤害并保留其可捕获血线。"
+	    }
+    ],
+    "passive": {
+      "id": "mana_reflux",
+      "name": "法力回流",
+      "type": "bonus_mp_on_basic",
+      "value": 3,
+      "description": "普通攻击额外回复 3 点 MP。"
+    },
+    "task": {
+      "type": "skill_use_count",
+      "target": 10,
+      "description": "使用普通魔法师释放技能 10 次。"
+    },
+    "captureTags": ["mage"],
+    "story": {
+      "firstMeet": "她是学院里并不起眼的一名普通魔法师，成绩不算出众，法术也谈不上惊艳，但她一直在努力把每一个咒式练到熟练。",
+      "taskComplete": "找回遗失的笔记后，她终于意识到，真正的施法并不是照抄别人的答案，而是理解魔法为何会回应自己。",
+      "maxLevel": "当她再次举起法杖时，已经不再是那个只会背诵公式的学徒。她终于拥有了真正属于自己的魔法。"
+    }
+  },
+  {
+    "id": "common_knight",
+    "name": "普通骑士",
+    "worldName": "圣壁王国",
+    "portrait": "./assets/portraits/common_knight.png",
+    "base": {
+      "attack": 13,
+      "defense": 16,
+      "endurance": 15,
+      "speed": 8,
+      "crit": 3,
+      "mp": 20
+    },
+    "growth": {
+      "attack": 1.7,
+      "defense": 2.2,
+      "endurance": 2.0,
+      "speed": 0.6,
+      "crit": 0.02,
+      "mp": 2
+    },
+    "basicAttack": {
+      "name": "盾剑打击",
+      "multiplier": 1.0,
+      "mpGain": 5,
+      "description": "稳定的基础攻击。"
+    },
+    "skills": [
+      {
+        "id": "shield_bash",
+        "name": "盾击",
+        "type": "damage_status",
+        "mpCost": 11,
+        "multiplier": 1.2,
+        "status": "stun",
+        "chance": 0.25,
+        "duration": 3,
+        "description": "造成伤害，并有概率使目标陷入眩晕。"
+      },
+      {
+        "id": "guard_stance",
+        "name": "守护姿态",
+        "type": "self_buff",
+        "mpCost": 14,
+        "stat": "defense",
+        "multiplier": 1.5,
+        "duration": 3,
+        "description": "提升自身防御 3 回合。"
+      }
+    ],
+    "passive": {
+      "id": "iron_will",
+      "name": "钢铁意志",
+      "type": "heal_on_kill",
+      "healPercent": 0.06,
+      "description": "每击败一个敌人后，恢复 6% 最大生命值。"
+    },
+    "task": {
+      "type": "world_win_count",
+      "target": 5,
+      "description": "使用普通骑士在圣壁王国获胜 5 次。"
+    },
+    "captureTags": ["guard"],
+    "captureCondition": {
+      "hpBelow": 0.3
+    },
+    "story": {
+      "firstMeet": "他曾经只是一个站在城门旁、很少被人注意到的普通骑士。人们记得的是大人物的名字，很少有人会在意守门的人。",
+      "taskComplete": "当真正的危险到来时，他第一次不是因为命令，而是因为自己的意志选择挡在最前面。",
+      "maxLevel": "他依旧没有夸张的称号，却已经成为别人能够放心把背后交出去的人。"
+    }
+  },
+  {
+    "id": "common_ranger",
+    "name": "普通游侠",
+    "worldName": "影猎都市",
+    "portrait": "./assets/portraits/common_ranger.png",
+    "base": {
+      "attack": 15,
+      "defense": 9,
+      "endurance": 11,
+      "speed": 16,
+      "crit": 6,
+      "mp": 22
+    },
+    "growth": {
+      "attack": 2.0,
+      "defense": 1.0,
+      "endurance": 1.3,
+      "speed": 1.8,
+      "crit": 0.04,
+      "mp": 2
+    },
+    "basicAttack": {
+      "name": "短弓射击",
+      "multiplier": 1.0,
+      "mpGain": 5,
+      "description": "基础远程攻击。"
+    },
+    "skills": [
+      {
+        "id": "double_shot",
+        "name": "双连射",
+        "type": "multi_hit",
+        "mpCost": 12,
+        "hits": 2,
+        "hitMultiplier": 0.75,
+        "description": "连续攻击两次。"
+      },
+      {
+        "id": "hunter_mark",
+        "name": "猎人标记",
+        "type": "target_debuff",
+        "mpCost": 14,
+        "effect": "mark",
+        "damageTakenMultiplier": 1.15,
+        "captureBonus": 8,
+        "duration": 3,
+        "description": "目标受到伤害增加，并提升捕获成功率。"
+      }
+    ],
+    "passive": {
+      "id": "chase_instinct",
+      "name": "追猎本能",
+      "type": "bonus_damage_on_low_hp_target",
+      "threshold": 0.4,
+      "bonus": 0.12,
+      "description": "对生命值低于 40% 的目标造成额外伤害。"
+    },
+    "task": {
+      "type": "capture_count",
+      "target": 2,
+      "description": "使用普通游侠成功捕获 2 次。"
+    },
+    "captureTags": ["hunter"],
+    "captureCondition": {
+      "hpBelow": 0.4
+    },
+    "story": {
+      "firstMeet": "她习惯一个人行动，熟悉风向、脚印和目标留下的每一点痕迹。她总是在别人还没反应过来之前，就已经看清下一步。",
+      "taskComplete": "第一次完成跨世界追猎后，她开始明白，真正的猎人追踪的不是猎物，而是自己的判断。",
+      "maxLevel": "无论目标逃向哪个世界，她都能找到方向。速度与冷静，终于成为她最锋利的箭。"
+    }
+  },
+  {
+    "id": "common_assassin",
+    "name": "普通刺客",
+    "worldName": "夜幕回廊",
+    "portrait": "./assets/portraits/common_assassin.png",
+    "base": {
+      "attack": 17,
+      "defense": 8,
+      "endurance": 9,
+      "speed": 17,
+      "crit": 8,
+      "mp": 20
+    },
+    "growth": {
+      "attack": 2.3,
+      "defense": 0.8,
+      "endurance": 1.0,
+      "speed": 1.7,
+      "crit": 0.05,
+      "mp": 2
+    },
+    "basicAttack": {
+      "name": "匕首突刺",
+      "multiplier": 1.0,
+      "mpGain": 5,
+      "description": "基础近战攻击。"
+    },
+    "skills": [
+      {
+        "id": "shadow_strike",
+        "name": "影袭",
+        "type": "damage",
+        "mpCost": 13,
+        "multiplier": 1.8,
+        "description": "高速单体爆发攻击。"
+      },
+      {
+        "id": "smoke_step",
+        "name": "烟幕步",
+        "type": "self_buff",
+        "mpCost": 15,
+        "stat": "speed",
+        "multiplier": 1.25,
+        "duration": 3,
+        "nextCritBonus": 20,
+        "description": "提升速度 3 回合，并让下一次攻击更容易暴击。"
+      }
+    ],
+    "passive": {
+      "id": "first_strike",
+      "name": "先手优势",
+      "type": "bonus_damage_if_faster",
+      "bonus": 0.1,
+      "description": "若行动速度快于目标，造成额外伤害。"
+    },
+    "task": {
+      "type": "first_strike_win",
+      "target": 3,
+      "description": "使用普通刺客先手击败敌人 3 次。"
+    },
+    "captureTags": ["shadow"],
+    "captureCondition": {
+      "hpBelow": 0.35,
+      "requiredCaptureTag": "shadow",
+      "requireEnemyActed": true
+    },
+    "story": {
+      "firstMeet": "他是夜色里的无名者，动作很轻，存在感很弱，像是从来不属于任何明亮的地方。",
+      "taskComplete": "当一次潜入任务成功结束时，他第一次发现，自己不只是别人手里的工具，而是能够自己决定何时出手的人。",
+      "maxLevel": "快、准、静。所有曾经只能依赖本能的动作，如今都变成了他完全掌控的节奏。"
+    }
+  },
+  {
+    "id": "common_summoner",
+    "name": "普通召唤师",
+    "worldName": "兽灵荒原",
+    "portrait": "./assets/portraits/common_summoner.png",
+    "base": {
+      "attack": 14,
+      "defense": 10,
+      "endurance": 11,
+      "speed": 10,
+      "crit": 4,
+      "mp": 36
+    },
+    "growth": {
+      "attack": 1.8,
+      "defense": 1.1,
+      "endurance": 1.4,
+      "speed": 0.9,
+      "crit": 0.02,
+      "mp": 3
+    },
+    "basicAttack": {
+      "name": "法印冲击",
+      "multiplier": 0.95,
+      "mpGain": 6,
+      "description": "基础法印攻击。"
+    },
+    "skills": [
+      {
+        "id": "spirit_pulse",
+        "name": "灵体脉冲",
+        "type": "damage",
+        "mpCost": 11,
+        "multiplier": 1.55,
+        "description": "造成法术伤害。"
+      },
+      {
+        "id": "summon_wolf",
+        "name": "召唤狼灵",
+        "type": "summon",
+        "mpCost": 24,
+        "summonId": "wolf_spirit",
+        "description": "召唤狼灵参战。"
+      }
+    ],
+    "passive": {
+      "id": "summon_resonance",
+      "name": "共鸣回响",
+      "type": "bonus_damage_when_summon_alive",
+      "bonus": 0.08,
+      "description": "召唤物在场时，本体伤害提高。"
+    },
+    "summon": {
+      "id": "wolf_spirit",
+      "name": "狼灵",
+      "base": {
+        "attack": 12,
+        "defense": 7,
+        "endurance": 10,
+        "speed": 14,
+        "crit": 3,
+        "mp": 0
+      },
+      "onSummonBuff": "attack",
+      "buffMultiplier": 1.5,
+      "buffDuration": 3
+    },
+    "task": {
+      "type": "summon_count",
+      "target": 5,
+      "description": "使用普通召唤师成功召唤 5 次。"
+    },
+    "captureTags": ["spirit"],
+    "captureCondition": {
+      "hpBelow": 0.3
+    },
+    "story": {
+      "firstMeet": "他与灵体签下契约，却还不太懂得如何真正与另一个存在并肩作战。很多时候，他更像是在模仿前人的做法。",
+      "taskComplete": "一次又一次试错后，他终于学会聆听召唤物的回应，而不是只顾着要求对方服从。",
+      "maxLevel": "从照着别人画下法阵，到建立属于自己的契约体系，他终于不再只是一个普通召唤师。"
+    }
+  },
+    {
+      "id": "emilia",
+      "name": "艾米莉亚",
+      "worldName": "Re：从零开始的异世界生活",
+      "portrait": "./assets/portraits/emilia.png",
+      "base": {
+        "attack": 16,
+        "defense": 10,
+        "endurance": 11,
+        "speed": 12,
+        "crit": 4,
+        "mp": 38
+      },
+      "growth": {
+        "attack": 2.2,
+        "defense": 1.0,
+        "endurance": 1.3,
+        "speed": 1.0,
+        "crit": 0.02,
+        "mp": 3
+      },
+      "basicAttack": {
+        "name": "冰华冲击",
+        "multiplier": 0.95,
+        "mpGain": 7,
+        "description": "以冰属性魔力进行基础攻击。"
+      },
+      "skills": [
+        {
+          "id": "emilia_freeze_bind",
+          "name": "冰结束缚",
+          "type": "damage_status",
+          "mpCost": 15,
+          "multiplier": 1.35,
+          "status": "freeze",
+          "chance": 0.35,
+          "duration": 3,
+          "description": "造成冰属性伤害，并有概率冻结目标。"
+        },
+        {
+          "id": "emilia_summon_puck",
+          "name": "召唤帕克",
+          "type": "summon",
+          "mpCost": 24,
+          "summonId": "puck_spirit",
+          "description": "召唤精灵帕克参战。"
+        }
+      ],
+      "passive": {
+        "id": "emilia_spirit_resonance",
+        "name": "精灵共鸣",
+        "type": "bonus_damage_when_summon_alive",
+        "bonus": 0.1,
+        "description": "帕克在场时，自身伤害提高。"
+      },
+      "summon": {
+        "id": "puck_spirit",
+        "name": "帕克",
+        "base": {
+          "attack": 13,
+          "defense": 8,
+          "endurance": 10,
+          "speed": 14,
+          "crit": 4,
+          "mp": 0
+        }
+      },
+      "task": {
+        "type": "summon_count",
+        "target": 5,
+        "description": "使用艾米莉亚成功召唤帕克 5 次。"
+      },
+      "captureTags": ["spirit"],
+      "story": {
+        "firstMeet": "银发的少女站在微凉的空气中，周围萦绕着安静而清澈的冰之魔力。她的目光温柔，却始终带着一点难以轻易靠近的距离感。",
+        "taskComplete": "一次次并肩作战之后，她终于不再只是独自承受一切。无论是冰之魔法，还是与帕克之间的羁绊，都开始真正回应她的意志。",
+        "maxLevel": "当冰雪与精灵之力完全在她手中融为一体时，她已不再只是命运中的少女，而是真正能够守护身边一切的重要存在。"
+      }
+    },
+    {
+      "id": "rem",
+      "name": "蕾姆",
+      "worldName": "Re：从零开始的异世界生活",
+      "portrait": "./assets/portraits/rem.png",
+      "base": {
+        "attack": 18,
+        "defense": 11,
+        "endurance": 12,
+        "speed": 13,
+        "crit": 5,
+        "mp": 22
+      },
+      "growth": {
+        "attack": 2.5,
+        "defense": 1.2,
+        "endurance": 1.5,
+        "speed": 1.1,
+        "crit": 0.03,
+        "mp": 2
+      },
+      "basicAttack": {
+        "name": "流星锤打击",
+        "multiplier": 1.0,
+        "mpGain": 5,
+        "description": "使用流星锤进行近战重击。"
+      },
+      "skills": [
+        {
+          "id": "rem_crush_strike",
+          "name": "鬼化重击",
+          "type": "damage",
+          "mpCost": 12,
+          "multiplier": 1.85,
+          "description": "集中力量发动重击，对单体造成高额伤害。"
+        },
+        {
+          "id": "rem_rush_smash",
+          "name": "突进粉碎",
+          "type": "damage",
+          "mpCost": 16,
+          "multiplier": 2.05,
+          "description": "快速突进后挥出沉重一击，造成更高爆发伤害。"
+        }
+      ],
+      "passive": {
+        "id": "rem_finish_hunt",
+        "name": "残血追击",
+        "type": "bonus_damage_on_low_hp_target",
+        "threshold": 0.4,
+        "bonus": 0.18,
+        "description": "对生命值低于 40% 的目标造成额外伤害。"
+      },
+      "task": {
+        "type": "battle_count",
+        "target": 6,
+        "description": "使用蕾姆战斗 6 次。"
+      },
+      "captureTags": ["warrior"],
+      "story": {
+        "firstMeet": "手持流星锤的少女安静地站在一旁，神情认真而克制。她不喜欢多说什么，却会在真正需要的时候第一个冲上前去。",
+        "taskComplete": "一次次挥动武器、一次次挡在最前方之后，她终于不再只是为了职责而战，而是为了自己真正想守护的人而战。",
+        "maxLevel": "当力量、意志与决心完全合而为一时，她手中的流星锤已不仅是武器，更是她守护一切的证明。"
+      }
+    },
+    {
+      "id": "reinhard",
+      "name": "莱因哈特",
+      "worldName": "Re：从零开始的异世界生活",
+      "portrait": "./assets/portraits/reinhard.png",
+      "base": {
+        "attack": 21,
+        "defense": 15,
+        "endurance": 15,
+        "speed": 18,
+        "crit": 7,
+        "mp": 20
+      },
+      "growth": {
+        "attack": 2.7,
+        "defense": 1.8,
+        "endurance": 1.8,
+        "speed": 1.5,
+        "crit": 0.04,
+        "mp": 2
+      },
+      "basicAttack": {
+        "name": "龙剑斩击",
+        "multiplier": 1.08,
+        "mpGain": 5,
+        "description": "以压倒性的剑术发动斩击。"
+      },
+      "skills": [
+        {
+          "id": "reinhard_sacred_slash",
+          "name": "圣剑斩",
+          "type": "damage",
+          "mpCost": 14,
+          "multiplier": 1.95,
+          "description": "挥出沉重而凌厉的一剑，对单体造成高额伤害。"
+        },
+        {
+          "id": "reinhard_knight_stance",
+          "name": "骑士之势",
+          "type": "self_buff",
+          "mpCost": 16,
+          "stat": "attack",
+          "multiplier": 1.8,
+          "duration": 3,
+          "description": "进入骑士战斗姿态，提升自身攻击 3 回合。"
+        }
+      ],
+      "passive": {
+        "id": "reinhard_overwhelm",
+        "name": "压倒性天赋",
+        "type": "bonus_damage_if_faster",
+        "bonus": 0.18,
+        "description": "若行动速度快于目标，造成额外伤害。"
+      },
+      "task": {
+        "type": "first_strike_win",
+        "target": 5,
+        "description": "使用莱因哈特先手击败敌人 5 次。"
+      },
+      "captureTags": ["warrior"],
+      "story": {
+        "firstMeet": "那名红发骑士只是站在那里，就已经让人产生难以忽视的安心感。仿佛无论面对怎样的敌人，他都能平静地将其击溃。",
+        "taskComplete": "一次次战斗之后，他所展现出的并不只是强大本身，而是将力量用于守护时那份毫不动摇的信念。",
+        "maxLevel": "当剑术、速度与意志都攀至巅峰时，他已不再只是最强的骑士，而是真正足以回应所有期待的存在。"
+      }
+    },
+    {
+      "id": "julius",
+      "name": "尤利乌斯",
+      "worldName": "Re：从零开始的异世界生活",
+      "portrait": "./assets/portraits/julius.png",
+      "base": {
+        "attack": 17,
+        "defense": 13,
+        "endurance": 13,
+        "speed": 15,
+        "crit": 5,
+        "mp": 28
+      },
+      "growth": {
+        "attack": 2.2,
+        "defense": 1.4,
+        "endurance": 1.4,
+        "speed": 1.3,
+        "crit": 0.03,
+        "mp": 2
+      },
+      "basicAttack": {
+        "name": "精灵剑斩",
+        "multiplier": 1.0,
+        "mpGain": 6,
+        "description": "以精灵术附着于剑身，进行稳定的近战攻击。"
+      },
+      "skills": [
+        {
+          "id": "julius_spirit_slash",
+          "name": "精灵连斩",
+          "type": "damage",
+          "mpCost": 12,
+          "multiplier": 1.75,
+          "description": "借助精灵之力挥出连续剑斩，对单体造成较高伤害。"
+        },
+        {
+          "id": "julius_spirit_blessing",
+          "name": "精灵加护",
+          "type": "self_buff",
+          "mpCost": 15,
+          "stat": "speed",
+          "multiplier": 1.25,
+          "duration": 3,
+          "nextCritBonus": 15,
+          "description": "以精灵之力强化自身，提升速度 3 回合，并提高下一击暴击率。"
+        }
+      ],
+      "passive": {
+        "id": "julius_refined_duel",
+        "name": "优雅决斗",
+        "type": "bonus_damage_if_faster",
+        "bonus": 0.12,
+        "description": "若行动速度快于目标，造成额外伤害。"
+      },
+      "task": {
+        "type": "skill_use_count",
+        "target": 10,
+        "description": "使用尤利乌斯释放技能 10 次。"
+      },
+      "captureTags": ["warrior"],
+      "story": {
+        "firstMeet": "那名佩剑的骑士举止优雅，语气从容，连挥剑都带着近乎无可挑剔的礼节感。比起锋芒毕露，他更像一位始终掌握节奏的决斗者。",
+        "taskComplete": "经历过一场又一场战斗后，他所依赖的已不只是剑术本身，而是与精灵之间那种默契而自然的呼应。正因如此，他的每一次出手才显得更加从容。",
+        "maxLevel": "当剑术、魔力与精灵加护完全融为一体时，他已将优雅与强大统一到了极致。那不只是技巧，而是足以令任何对手正视的真正实力。"
+      }
+    },
+    {
+      "id": "ground_dragon",
+      "name": "地龙",
+      "worldName": "Re：从零开始的异世界生活",
+      "portrait": "./assets/portraits/ground_dragon.png",
+      "base": {
+        "attack": 12,
+        "defense": 12,
+        "endurance": 16,
+        "speed": 8,
+        "crit": 2,
+        "mp": 14
+      },
+      "growth": {
+        "attack": 1.5,
+        "defense": 1.4,
+        "endurance": 1.8,
+        "speed": 0.5,
+        "crit": 0.01,
+        "mp": 1
+      },
+      "basicAttack": {
+        "name": "扑咬",
+        "multiplier": 1.0,
+        "mpGain": 4,
+        "description": "以笨重但扎实的方式发起扑咬。"
+      },
+      "skills": [
+        {
+          "id": "ground_dragon_charge",
+          "name": "低速冲撞",
+          "type": "damage",
+          "mpCost": 10,
+          "multiplier": 1.45,
+          "description": "朝目标发动一次沉重冲撞。"
+        },
+        {
+          "id": "ground_dragon_hard_scale",
+          "name": "厚鳞防护",
+          "type": "self_buff",
+          "mpCost": 12,
+          "stat": "defense",
+          "multiplier": 1.25,
+          "duration": 3,
+          "description": "展开厚重鳞片，提升自身防御 3 回合。"
+        }
+      ],
+      "passive": {
+        "id": "ground_dragon_sturdy_hide",
+        "name": "厚皮",
+        "type": "low_hp_damage_reduction",
+        "threshold": 0.35,
+        "reduction": 0.1,
+        "description": "生命值较低时，受到伤害降低。"
+      },
+      "task": {
+        "type": "battle_count",
+        "target": 4,
+        "description": "使用地龙战斗 4 次。"
+      },
+      "captureTags": ["guard"],
+      "story": {
+        "firstMeet": "这头地龙体型不小，却并不算凶猛。它更像一种倔强而耐打的生物，会在受到威胁时用最直接的方式反扑。",
+        "taskComplete": "在数次并肩战斗后，你逐渐明白它并不擅长花哨的战斗技巧，但那种踏实而顽强的前进方式，反而让人安心。",
+        "maxLevel": "当它真正成长起来后，曾经那种略显笨重的冲撞，也开始拥有不容忽视的威势。厚重、稳定，而且足够可靠。"
+      }
+    },
+	  {
+	    "id": "daphne",
+	    "name": "「暴食魔女」达芙妮",
+	    "worldName": "Re：从零开始的异世界生活",
+	    "portrait": "./assets/portraits/daphne.png",
+	    "base": {
+	      "attack": 15,
+	      "defense": 12,
+	      "endurance": 16,
+	      "speed": 8,
+	      "crit": 3,
+	      "mp": 34
+	    },
+	    "growth": {
+	      "attack": 1.9,
+	      "defense": 1.3,
+	      "endurance": 2.0,
+	      "speed": 0.6,
+	      "crit": 0.02,
+	      "mp": 3
+	    },
+	    "basicAttack": {
+	      "name": "暴食撕咬",
+	      "multiplier": 1.0,
+	      "mpGain": 6,
+	      "description": "以暴食的力量发起撕咬。"
+	    },
+	    "skills": [
+	      {
+	        "id": "daphne_glutton_bite",
+	        "name": "暴食之噬",
+	        "type": "damage",
+	        "mpCost": 13,
+	        "multiplier": 1.75,
+	        "description": "释放暴食的魔力，对单体造成高额伤害。"
+	      },
+	      {
+	        "id": "daphne_summon_beast",
+	        "name": "魔兽呼唤",
+	        "type": "summon",
+	        "mpCost": 24,
+	        "summonId": "witch_beast_random",
+	        "description": "随机召唤白鲸、多兔或黑蛇中的一种参战。"
+	      }
+	    ],
+	    "passive": {
+	      "id": "daphne_beast_pressure",
+	      "name": "魔兽压迫",
+	      "type": "bonus_damage_when_summon_alive",
+	      "bonus": 0.14,
+	      "description": "召唤物在场时，自身伤害提高。"
+	    },
+	    "summonPool": [
+	      {
+	        "id": "white_whale",
+	        "name": "白鲸",
+	        "base": {
+	          "attack": 13,
+	          "defense": 13,
+	          "endurance": 15,
+	          "speed": 9,
+	          "crit": 3,
+	          "mp": 0
+	        },
+	        "basicAttack": {
+	          "name": "巨体冲撞",
+	          "multiplier": 1.0,
+	          "mpGain": 0
+	        },
+	        "onSummonBuff": "defense",
+	        "buffMultiplier": 1.25,
+	        "buffDuration": 3
+	      },
+	      {
+	        "id": "many_rabbit",
+	        "name": "多兔",
+	        "base": {
+	          "attack": 15,
+	          "defense": 8,
+	          "endurance": 10,
+	          "speed": 14,
+	          "crit": 4,
+	          "mp": 0
+	        },
+	        "basicAttack": {
+	          "name": "群噬",
+	          "multiplier": 0.95,
+	          "mpGain": 0
+	        },
+	        "onSummonBuff": "attack",
+	        "buffMultiplier": 1.5,
+	        "buffDuration": 3
+	      },
+	      {
+	        "id": "black_serpent",
+	        "name": "黑蛇",
+	        "base": {
+	          "attack": 14,
+	          "defense": 9,
+	          "endurance": 12,
+	          "speed": 12,
+	          "crit": 3,
+	          "mp": 0
+	        },
+	        "basicAttack": {
+	          "name": "蛇毒噬咬",
+	          "multiplier": 1.0,
+	          "mpGain": 0,
+	          "status": "poison",
+	          "chance": 0.35,
+	          "duration": 3
+	        }
+	      }
+	    ],
+	    "task": {
+	      "type": "summon_count",
+	      "target": 5,
+	      "description": "使用达芙妮成功召唤 5 次。"
+	    },
+	    "captureTags": ["witch"],
+	    "captureCondition": {
+	      "hpBelow": 0.25,
+	      "requiredCaptureTag": "witch",
+	      "requireEnemyActed": true
+	    },
+	    "story": {
+	      "firstMeet": "被束缚在异样饥饿中的少女露出近乎天真的神情，可那份天真之下，却是足以吞噬一切理性的可怕欲望。",
+	      "taskComplete": "当她一次次呼唤魔兽、将饥饿化作力量时，那股扭曲而危险的存在感也变得越来越清晰。她并不只是怪物的创造者，她本身就是灾厄的一部分。",
+	      "maxLevel": "当暴食真正完全苏醒时，她已不再只是被饥饿驱使的存在，而是能够将那份饥饿化作世界级威胁的魔女。"
+	    }
+	  },
+	  {
+	    "id": "minerva",
+	    "name": "「愤怒魔女」密涅瓦",
+	    "worldName": "Re：从零开始的异世界生活",
+	    "portrait": "./assets/portraits/minerva.png",
+	    "base": {
+	      "attack": 19,
+	      "defense": 12,
+	      "endurance": 14,
+	      "speed": 12,
+	      "crit": 5,
+	      "mp": 30
+	    },
+	    "growth": {
+	      "attack": 2.5,
+	      "defense": 1.2,
+	      "endurance": 1.7,
+	      "speed": 1.0,
+	      "crit": 0.03,
+	      "mp": 3
+	    },
+	    "basicAttack": {
+	      "name": "愤怒重拳",
+	      "multiplier": 1.02,
+	      "mpGain": 5,
+	      "description": "以压迫性的近战拳击进行攻击。"
+	    },
+	    "skills": [
+	      {
+	        "id": "minerva_blood_strike",
+	        "name": "血怒重击",
+	        "type": "damage_heal",
+	        "mpCost": 18,
+	        "multiplier": 1.75,
+	        "healPercent": 0.2,
+	        "description": "造成高额伤害，并恢复自身一部分生命值。"
+	      },
+	      {
+	        "id": "minerva_wrath_heal",
+	        "name": "愤怒治愈",
+	        "type": "heal",
+	        "mpCost": 16,
+	        "healPercent": 0.26,
+	        "description": "恢复自身 26% 最大生命值。"
+	      }
+	    ],
+	    "passive": {
+	      "id": "minerva_wrath_press",
+	      "name": "愤怒压迫",
+	      "type": "bonus_damage_on_low_hp_target",
+	      "threshold": 0.45,
+	      "bonus": 0.12,
+	      "description": "对生命值较低的目标造成额外伤害。"
+	    },
+	    "task": {
+	      "type": "skill_use_count",
+	      "target": 8,
+	      "description": "使用密涅瓦释放技能 8 次。"
+	    },
+	    "captureTags": ["witch"],
+	    "captureCondition": {
+	      "hpBelow": 0.25,
+	      "requiredCaptureTag": "witch",
+	      "requireEnemyActed": true
+	    },
+	    "story": {
+	      "firstMeet": "那名少女的愤怒来得直接而炽烈，仿佛只要看见伤痛与不公，就会毫不犹豫地挥拳打碎一切阻碍。",
+	      "taskComplete": "一次次战斗之后，你逐渐发现，她的愤怒并不只是破坏性的情绪，而是一种近乎本能的回应。越是无法接受的伤害，她越会用自己的方式将其扭转。",
+	      "maxLevel": "当力量、意志与那股不容妥协的愤怒完全合为一体时，她已不再只是挥拳之人，而是能够以自己的方式强行改变战局的魔女。"
+	    }
+	  }
+]
